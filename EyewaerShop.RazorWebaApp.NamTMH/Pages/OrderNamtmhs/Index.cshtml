@@ -1,0 +1,114 @@
+﻿@page
+@model EyewaerShop.RazorWebaApp.NamTMH.Pages.OrderNamtmhs.IndexModel
+
+@{
+    ViewData["Title"] = "Danh sách Đơn hàng";
+}
+
+<style>
+    .table th {
+        vertical-align: middle;
+    }
+    .table td {
+        vertical-align: middle;
+    }
+    .badge {
+        font-size: 0.85em;
+        padding: 0.5em 0.7em;
+        font-weight: 500;
+    }
+</style>
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Tạo đơn hàng mới
+    </a>
+</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Mã đơn hàng</th>
+                    <th>Khách hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái TT</th>
+                    <th>Trạng thái ĐH</th>
+                    <th>Ngày tạo</th>
+                    <th class="text-center">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+        @if (Model.OrderNamtmh != null && Model.OrderNamtmh.Any())
+        {
+            @foreach (var item in Model.OrderNamtmh) {
+                <tr>
+                    <td>
+                        <strong>@Html.DisplayFor(modelItem => item.OrderNumber)</strong>
+                    </td>
+                    <td>
+                        @(item.Customer?.FullName ?? "Khách lẻ")
+                    </td>
+                    <td>
+                        @item.FinalAmount.ToString("N0") VNĐ
+                    </td>
+                    <td>
+                        <span class="badge @GetStatusBadgeClass(item.PaymentStatus)">
+                            @GetPaymentStatusText(item.PaymentStatus)
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge @GetStatusBadgeClass(item.OrderStatus)">
+                             @GetOrderStatusText(item.OrderStatus)
+                        </span>
+                    </td>
+                    <td>
+                        @item.CreatedAt?.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+                    <td class="text-center">
+                        <div class="btn-group" role="group">
+                            <a asp-page="./Edit" asp-route-id="@item.OrderNamtmhId" class="btn btn-sm btn-outline-primary" title="Sửa"><i class="fas fa-edit"></i></a>
+                            <a asp-page="./Details" asp-route-id="@item.OrderNamtmhId" class="btn btn-sm btn-outline-info" title="Chi tiết"><i class="fas fa-info-circle"></i></a>
+                            <a asp-page="./Delete" asp-route-id="@item.OrderNamtmhId" class="btn btn-sm btn-outline-danger" title="Xóa"><i class="fas fa-trash-alt"></i></a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">Không có đơn hàng nào.</td>
+            </tr>
+        }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@functions {
+    public string GetStatusBadgeClass(string status) => status?.ToUpper() switch
+    {
+        "PENDING" => "bg-warning text-dark",
+        "PAID" or "COMPLETED" or "DELIVERED" or "SHIPPING" => "bg-success",
+        "CANCELLED" or "FAILED" => "bg-danger",
+        _ => "bg-info text-dark",
+    };
+
+    public string GetPaymentStatusText(string status) => status?.ToUpper() switch
+    {
+        "PENDING" => "Chờ thanh toán", "PAID" => "Đã thanh toán", "FAILED" => "Thất bại", _ => status,
+    };
+
+    public string GetOrderStatusText(string status) => status?.ToUpper() switch
+    {
+        "PENDING" => "Đang chờ", "PROCESSING" => "Đang xử lý", "SHIPPING" => "Đang giao", "DELIVERED" or "COMPLETED" => "Hoàn thành", "CANCELLED" => "Đã hủy", _ => status,
+    };
+}
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+}

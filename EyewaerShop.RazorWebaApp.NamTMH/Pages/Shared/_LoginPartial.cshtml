@@ -1,0 +1,26 @@
+@using System.Security.Claims
+
+<ul class="navbar-nav">
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    var fullName = User.FindFirst("FullName")?.Value ?? User.Identity.Name;
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Hello, @fullName
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li>
+                <form class="form-inline" asp-page="/Logout" method="post">
+                    <button type="submit" class="dropdown-item">Logout</button>
+                </form>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-page="/Login">Login</a>
+    </li>
+}
+</ul>

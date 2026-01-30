@@ -1,0 +1,68 @@
+﻿@page
+@model EyewaerShop.RazorWebaApp.NamTMH.Pages.OrderNamtmhs.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Order #@Model.OrderNamtmh.OrderNumber</h4>
+            <span class="badge bg-light text-primary fs-6">@Model.OrderNamtmh.OrderStatus</span>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <h5 class="text-secondary border-bottom pb-2">General Info</h5>
+                    <p><strong>Order Type:</strong> @Model.OrderNamtmh.OrderType</p>
+                    <p><strong>Created At:</strong> @Html.DisplayFor(model => model.OrderNamtmh.CreatedAt)</p>
+                    <p><strong>Updated At:</strong> @Html.DisplayFor(model => model.OrderNamtmh.UpdatedAt)</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-secondary border-bottom pb-2">Payment & Shipping</h5>
+                    <p><strong>Payment Method:</strong> @Model.OrderNamtmh.PaymentMethod</p>
+                    <p><strong>Payment Status:</strong> 
+                        <span class="badge @(Model.OrderNamtmh.PaymentStatus == "Paid" ? "bg-success" : "bg-warning text-dark")">
+                            @Model.OrderNamtmh.PaymentStatus
+                        </span>
+                    </p>
+                    <p><strong>Address:</strong> @Model.OrderNamtmh.ShippingAddress</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-secondary border-bottom pb-2">Customer</h5>
+                    <p><strong>Name:</strong> @Model.OrderNamtmh.Customer?.FullName</p>
+                    <p><strong>Username:</strong> @Model.OrderNamtmh.Customer?.UserName</p>
+                </div>
+            </div>
+
+            <h5 class="text-secondary border-bottom pb-2">Financial Summary</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Total Amount</th>
+                            <th>Discount</th>
+                            <th>Shipping Fee</th>
+                            <th>Final Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>@Html.DisplayFor(model => model.OrderNamtmh.TotalAmount)</td>
+                            <td>@Html.DisplayFor(model => model.OrderNamtmh.DiscountAmount)</td>
+                            <td>@Html.DisplayFor(model => model.OrderNamtmh.ShippingFee)</td>
+                            <td class="fw-bold text-success fs-5">@Html.DisplayFor(model => model.OrderNamtmh.FinalAmount)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-page="./Edit" asp-route-id="@Model.OrderNamtmh.OrderNamtmhId" class="btn btn-warning">Edit</a>
+            <a asp-page="./Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

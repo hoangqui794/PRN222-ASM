@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Eyeware.Entities", "Eyeware.Entities\Eyeware.Entities.csproj", "{C1C1D46E-5A47-B602-D1FE-0488E92D5CD6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EyewearShop.Repositories.NamTMH", "EyewearShop.Repositories.NamTMH\EyewearShop.Repositories.NamTMH.csproj", "{BBE983E1-87C7-4D20-8F30-0226EC2A9A1A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EyewearShop.Service.NamTMH", "EyewearShop.Service.NamTMH\EyewearShop.Service.NamTMH.csproj", "{AC523FB1-44CC-C331-C220-A90E48779789}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EyewaerShop.RazorWebaApp.NamTMH", "EyewaerShop.RazorWebaApp.NamTMH\EyewaerShop.RazorWebaApp.NamTMH.csproj", "{9242E2C9-71C1-4165-81B3-A394DFB00E4A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C1C1D46E-5A47-B602-D1FE-0488E92D5CD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1C1D46E-5A47-B602-D1FE-0488E92D5CD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1C1D46E-5A47-B602-D1FE-0488E92D5CD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1C1D46E-5A47-B602-D1FE-0488E92D5CD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBE983E1-87C7-4D20-8F30-0226EC2A9A1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBE983E1-87C7-4D20-8F30-0226EC2A9A1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBE983E1-87C7-4D20-8F30-0226EC2A9A1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBE983E1-87C7-4D20-8F30-0226EC2A9A1A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AC523FB1-44CC-C331-C220-A90E48779789}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC523FB1-44CC-C331-C220-A90E48779789}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC523FB1-44CC-C331-C220-A90E48779789}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC523FB1-44CC-C331-C220-A90E48779789}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9242E2C9-71C1-4165-81B3-A394DFB00E4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9242E2C9-71C1-4165-81B3-A394DFB00E4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9242E2C9-71C1-4165-81B3-A394DFB00E4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9242E2C9-71C1-4165-81B3-A394DFB00E4A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1C880B82-2EF3-482C-9BB5-28F3C1E7EE14}
+	EndGlobalSection
+EndGlobal
