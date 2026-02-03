@@ -16,6 +16,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(options =>
     {
         options.LoginPath = "/Login";
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(15);
         options.AccessDeniedPath = "/Forbidden";
     });
 builder.Services.AddScoped<IOrderNamtmhService, OrderNamtmhService>();
@@ -46,6 +47,5 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapRazorPages();
-
+app.MapRazorPages().RequireAuthorization();
 app.Run();

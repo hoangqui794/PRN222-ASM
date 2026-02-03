@@ -39,4 +39,9 @@ public class OrderNamtmhService : IOrderNamtmhService
 
     public async Task<bool> Delete(OrderNamtmh orderNamtmh) => await _orderNamtmhRepository.Delete(orderNamtmh);
 
+    public async Task<List<OrderNamtmh>> SearchAsync(string? orderNumber, string? orderStatus, string? paymentStatus)
+    {
+        return await _orderNamtmhRepository.SearchAsync(orderNumber, orderStatus, paymentStatus);
+    }
+
 }

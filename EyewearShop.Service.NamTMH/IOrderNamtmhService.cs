@@ -14,5 +14,7 @@ namespace EyewearShop.Service.NamTMH
 
         Task<int> Update(OrderNamtmh orderNamtmh);
 
+        Task<List<OrderNamtmh>> SearchAsync(string? orderNumber, string? orderStatus, string? paymentStatus);
+
     }
 }

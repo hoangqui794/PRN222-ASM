@@ -5,9 +5,11 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
 
 namespace EyewaerShop.RazorWebaApp.NamTMH.Pages
 {
+    [AllowAnonymous]
     public class LoginModel : PageModel
     {
         private readonly UserAccountRepository _userAccountRepository;

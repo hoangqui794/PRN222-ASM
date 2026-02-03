@@ -1,4 +1,4 @@
-﻿using EyewearShop.Repositories.NamTMH.DBContext;
+﻿﻿using EyewearShop.Repositories.NamTMH.DBContext;
 using EyewearShop.Repositories.NamTMH.Basic;
 using Eyeware.Entities.Models;
 using Microsoft.EntityFrameworkCore;
@@ -46,6 +46,28 @@ public class OrderNamtmhRepository : GenericRepo<OrderNamtmh>, IOrderNamtmhRepos
         .Where(order => order.CustomerId == CustomerId).ToListAsync();
         return orderSearch ?? new List<OrderNamtmh>();  
 
+    }
+
+    public async Task<List<OrderNamtmh>> SearchAsync(string? orderNumber, string? orderStatus, string? paymentStatus)
+    {
+        var query = _context.OrderNamtmhs
+            .Include(c => c.Customer)
+            .Include(c => c.OrderItemNamtmhs)
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(orderNumber))
+        {
+            query = query.Where(o => o.OrderNumber.Contains(orderNumber));
+        }
+        if (!string.IsNullOrEmpty(orderStatus))
+        {
+            query = query.Where(o => o.OrderStatus == orderStatus);
+        }
+        if (!string.IsNullOrEmpty(paymentStatus))
+        {
+            query = query.Where(o => o.PaymentStatus == paymentStatus);
+        }
+        return await query.ToListAsync();
     }
 
     public async Task<int> CreateAsync(OrderNamtmh orderNamtmh)

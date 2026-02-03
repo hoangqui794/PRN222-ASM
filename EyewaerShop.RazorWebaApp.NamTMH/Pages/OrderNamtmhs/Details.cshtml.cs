@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace EyewaerShop.RazorWebaApp.NamTMH.Pages.OrderNamtmhs
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin, Customer")]
     public class DetailsModel : PageModel
     {
         private readonly IOrderNamtmhService _orderNamtmhService;

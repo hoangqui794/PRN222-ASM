@@ -13,7 +13,7 @@ public interface IOrderNamtmhRepository
 
     public Task<List<OrderNamtmh>> searchAsync(int CustomerId);
 
-    public Task<List<OrderNamtmh>> searchAsync(string orderNumber);
+    public Task<List<OrderNamtmh>> SearchAsync(string? orderNumber, string? orderStatus, string? paymentStatus);
 
     public Task<int> CreateAsync(OrderNamtmh orderNamtmh);
 
